@@ -58,6 +58,8 @@ header img{width:clamp(120px,18vw,210px);height:auto;display:block}
 .tg{font-size:13px;font-weight:600;opacity:.85}
 .now{margin-top:10px;font-weight:900;font-size:clamp(24px,3.4vw,31px);line-height:1;white-space:nowrap;letter-spacing:-.02em}
 .now small{font-size:.5em;font-weight:800;vertical-align:.45em;margin-right:2px}
+.tam{margin-top:auto;margin-bottom:8px;font-size:12px;font-weight:600;line-height:1.3;opacity:.85;text-align:center}
+.tam+.wa{margin-top:0}
 .vis{margin-top:8px;background:rgba(0,0,0,.35);border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700;line-height:1.3;text-align:center}
 .sp{height:12px}
 .wa{display:flex;align-items:center;justify-content:center;min-height:44px;background:#fff;color:var(--blue);text-decoration:none;font-weight:900;font-size:14px;border-radius:10px;margin-top:auto}
@@ -127,7 +129,7 @@ function info(it){
 function card(it){
   const msg=encodeURIComponent(`Olá! Tenho interesse no ${it.b==='Outras marcas'?'':it.b+' '}${it.n} do catálogo Capacete Ilha.`);
   const ph=it.img?`<div class="ph${(it.img.startsWith('x-')||it.img.startsWith('http'))?' wb':''}"><img loading="lazy" src="${it.img}" alt="${esc(it.b+' '+it.n)}"></div>`:`<div class="ph no"><img src="logo_azul.png" alt="">${esc(it.cat==='Capacetes'?'Capacete '+it.s:it.cat)}</div>`;
-  return `<article class="card">${ph}<div class="bd"><div class="br">${esc(it.b)}</div><div class="nm">${esc(it.n)}</div><div class="tg">${esc(info(it))||'&nbsp;'}</div><div class="now"><small>R$</small>${brl(it.p)}</div>${it.vis?'<span class="vis">Não acompanha viseira colorida</span>':''}<div class="sp"></div><a class="wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener"><span class="lg">Chamar no&nbsp;</span>WhatsApp</a></div></article>`;
+  return `<article class="card">${ph}<div class="bd"><div class="br">${esc(it.b)}</div><div class="nm">${esc(it.n)}</div><div class="tg">${esc(info(it))||'&nbsp;'}</div><div class="now"><small>R$</small>${brl(it.p)}</div>${it.vis?'<span class="vis">Não acompanha viseira colorida</span>':''}<div class="sp"></div><div class="tam">Verifique a disponibilidade de tamanho com o vendedor clicando no botão abaixo</div><a class="wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener"><span class="lg">Chamar no&nbsp;</span>WhatsApp</a></div></article>`;
 }
 const count=n=>`${n} ${n>1?'produtos':'produto'}`;
 function sec(id,title,desc,l){return `<section class="sec" id="${id}"><h2>${esc(title)}</h2><p class="d">${desc?esc(desc)+' · ':''}${count(l.length)}</p><div class="grid">${l.map(card).join('')}</div></section>`}
