@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Ferramenta interna da Capacete Ilha para responder perguntas e mensagens pós-venda do Mercado Livre, com aprovação humana.">
+<title>Atendimento Capacete Ilha</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#0036D2;--ink:#0A0A0A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blue);color:#fff;font:17px/1.55 Archivo,system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+header{padding:clamp(28px,5vw,56px) 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+header img{width:clamp(110px,16vw,180px);height:auto;display:block}
+h1{font-weight:900;font-size:clamp(32px,5.4vw,60px);line-height:1.02;margin:0;letter-spacing:-.02em;text-wrap:balance}
+header p{margin:16px 0 0;font-size:clamp(17px,2vw,20px);font-weight:600;max-width:56ch}
+h2{font-weight:900;font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 14px}
+section{padding:8px 0 40px}
+.demo{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.demo h2{margin-bottom:4px}
+.note{margin:0 0 20px;color:#444}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px}
+.it{display:flex;flex-direction:column;gap:10px}
+.k{font-weight:800;font-size:15px;color:var(--blue)}
+.q{background:#EEF1F8;border-radius:12px;padding:12px 14px;margin:0}
+label{font-weight:700;font-size:15px}
+textarea{width:100%;min-height:150px;font:inherit;color:inherit;border:2px solid #B9C4E6;border-radius:12px;padding:12px 14px;resize:vertical;background:#fff}
+textarea:read-only{border-color:#E1E6F3;background:#FAFBFE}
+.b{display:flex;flex-wrap:wrap;gap:10px}
+button{font:800 16px Archivo,system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:10px;border:2px solid var(--blue);cursor:pointer;background:#fff;color:var(--blue)}
+button.ok{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #7C9BFF;outline-offset:2px}
+.st{margin:0;font-weight:700;min-height:1.55em}
+ol{margin:0;padding-left:1.3em;max-width:68ch}
+li{margin:0 0 10px;padding-left:.3em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px 48px}
+ul{margin:0;padding-left:1.2em}
+footer{background:var(--ink);padding:28px 0;font-weight:600}
+footer p{margin:0}
+a{color:#fff}
+@media(max-width:600px){header{grid-template-columns:1fr}textarea{min-height:215px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<img src="../logo_branco.png" alt="Capacete Ilha" width="520" height="416">
+<div>
+<h1>Atendimento Capacete Ilha</h1>
+<p>Ferramenta interna da loja para responder perguntas e mensagens pós-venda dos nossos anúncios no Mercado Livre. Um atendente aprova cada resposta antes do envio.</p>
+</div>
+</header>
+<main>
+<section>
+<div class="demo">
+<h2>Demonstração</h2>
+<p class="note">Exemplos fictícios. Nada é enviado a clientes por esta página.</p>
+<div class="items">
+<div class="it">
+<span class="k">Pergunta no anúncio</span>
+<p class="q">Minha cabeça mede 58 cm. Qual tamanho devo comprar?</p>
+<label for="a">Resposta sugerida</label>
+<textarea id="a" readonly>Olá! Para 58 cm, o indicado é o tamanho 58. Meça na altura da testa, cerca de 2 cm acima das sobrancelhas, para confirmar. Qualquer dúvida, é só perguntar!</textarea>
+<div class="b"><button class="ok">Aprovar</button><button class="ed">Editar</button></div>
+<p class="st" role="status">Aguardando aprovação</p>
+</div>
+<div class="it">
+<span class="k">Mensagem pós-venda, envio Flex</span>
+<p class="q">O capacete chegou, mas ficou apertado. Consigo trocar por um número maior?</p>
+<label for="c">Resposta sugerida</label>
+<textarea id="c" readonly>Olá! Como sua compra foi pelo Flex, você pode trocar o tamanho na nossa loja física em Belo Horizonte. Qual número você precisa? Vamos conferir a disponibilidade antes de você vir.</textarea>
+<div class="b"><button class="ok">Aprovar</button><button class="ed">Editar</button></div>
+<p class="st" role="status">Aguardando aprovação</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>Como funciona</h2>
+<ol>
+<li>A ferramenta lê as perguntas e mensagens pós-venda recebidas na conta da própria loja.</li>
+<li>Ela consulta o anúncio e o tipo de envio da compra, e uma inteligência artificial sugere a resposta.</li>
+<li>Um atendente da loja aprova, edita ou descarta a sugestão.</li>
+<li>Só a resposta aprovada é enviada ao cliente, pelo próprio Mercado Livre.</li>
+</ol>
+</section>
+<section class="two">
+<div>
+<h2>O que ela acessa</h2>
+<ul>
+<li>Perguntas e mensagens: leitura e resposta</li>
+<li>Vendas e envios: somente leitura</li>
+<li>Anúncios: somente leitura</li>
+</ul>
+</div>
+<div>
+<h2>O que ela não faz</h2>
+<ul>
+<li>Não responde sem aprovação</li>
+<li>Não altera anúncios, preços ou estoque</li>
+<li>Não é vendida nem oferecida a outras lojas</li>
+</ul>
+</div>
+</section>
+</main>
+</div>
+<footer><div class="w"><p>Capacete Ilha, Belo Horizonte (MG). <a href="../">Ver o catálogo da loja</a></p></div></footer>
+<script>
+document.querySelectorAll('.it').forEach(function(i){
+var t=i.querySelector('textarea'),o=i.querySelector('.ok'),e=i.querySelector('.ed'),s=i.querySelector('.st');
+e.onclick=function(){t.readOnly=false;t.focus();s.textContent='Editando. Aprove quando terminar.'};
+o.onclick=function(){t.readOnly=true;o.disabled=e.disabled=true;s.textContent='Aprovada. Na ferramenta real, seria enviada agora.'};
+});
+</script>
+</body>
+</html>
